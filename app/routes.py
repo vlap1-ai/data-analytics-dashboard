@@ -29,10 +29,10 @@ def upload():
     file = request.files.get("file")
     if not file or file.filename == "":
         flash("No file selected", "warning")
-        return redirect(url_for("index"))
+        return redirect(url_for("main.index"))
     if not allowed_file(file.filename):
         flash("Only CSV files are allowed", "danger")
-        return redirect(url_for("index"))
+        return redirect(url_for("main.index"))
 
     filename = secure_filename(file.filename)
     save_name = f"{int(pd.Timestamp.now().timestamp())}_{filename}"
