@@ -5,7 +5,12 @@ from flask_sqlalchemy import SQLAlchemy
 db = SQLAlchemy()
 
 def create_app(test_config=None):
-    app = Flask(__name__, instance_relative_config=False)
+    app = Flask(
+    __name__,
+    template_folder="../templates",
+    static_folder="../static",
+    instance_relative_config=False
+)
     app.config.from_mapping(
         SECRET_KEY=os.environ.get("SECRET_KEY", "change-me"),
         SQLALCHEMY_DATABASE_URI=os.environ.get("DATABASE_URL", "sqlite:///data/dashboard.db"),
