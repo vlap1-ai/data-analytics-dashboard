@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-4">
+    <div class="card bg-secondary mb-3">
+      <div class="card-body">
+        <h5 class="card-title">Upload CSV</h5>
+        <form method="post" action="/upload" enctype="multipart/form-data">
+          <div class="mb-3">
+            <input class="form-control form-control-sm" type="file" name="file" accept=".csv">
+          </div>
+          <button class="btn btn-primary btn-sm" type="submit">Upload</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card bg-secondary">
+      <div class="card-body">
+        <h5 class="card-title">Datasets</h5>
+        <ul class="list-group list-group-flush">
+          {% for d in datasets %}
+            <li class="list-group-item bg-transparent border-0 p-1">
+              <a class="link-light" href="{{ url_for('main.dataset_view', dataset_id=d.id) }}">{{ d.original_name }}</a>
+              <div class="small text-muted">{{ d.uploaded_at }}</div>
+            </li>
+          {% else %}
+            <li class="list-group-item bg-transparent border-0 p-1 text-muted">No datasets uploaded</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-8">
+    <div class="card bg-secondary">
+      <div class="card-body">
+        <h5 class="card-title">Overview</h5>
+        <p class="card-text text-muted">Upload CSV datasets to analyze and visualize data. This project is production-ready for portfolio use.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
